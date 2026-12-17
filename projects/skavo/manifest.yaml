@@ -1,0 +1,36 @@
+# Every sound the game needs. One entry per sound.
+# How to add one: see README.md ("Request a new sound") and docs/workflow.md.
+#
+# Fields:
+#   id           lowercase_with_underscores; also the WAV file name and recipe name
+#   category     one of the categories in project.yaml (or sfx/defaults.yaml)
+#   event        when the game plays it, in plain words
+#   description  what it should sound like, in plain words
+#   variations   how many files to render (1 for most; 3-5 for sounds that repeat a lot)
+#   status       requested -> draft -> approved   (or rejected -> draft again)
+#   notes        review history, newest last. Never delete old notes.
+#   max_duration optional override of the category's max length, in seconds
+#
+# Example:
+#   - id: ui_click
+#     category: ui
+#     event: Any menu button pressed
+#     description: Short, soft tick. Not harsh.
+#     variations: 1
+#     status: requested
+#     notes: []
+
+sounds:
+  - id: dig_soil
+    category: player
+    event: Player clicks on soil and the shovel digs into it (the core action, heard constantly)
+    description: Soft, muffled, earthy shovel-into-soil. Warm low thump with a gentle crunch, a little loose dirt falling. Cozy, pleasant on repeat, never sharp.
+    variations: 4
+    max_duration: 0.5
+    status: draft
+    notes:
+      - "2026-12-17 v2 REJECT: sounds like it comes from another room / the background. Has a hit or knock at the end. Want it more like digging in softer soil."
+      - "2026-12-17 v3 REJECT: still sounds like it hits something. Want it realistic: metal (shovel) digging into soil - hear the scratch when it goes in, and when it digs a part of dirt out."
+      - "2026-12-18 v4 CHANGES: texture is ok, but sounds very crunchy and old. Make it a bit more refined."
+      - "2026-12-18 v5 CHANGES: nice, but a bit more of the refinement. The start should be lighter (the shovel picks up less dirt), then get deeper as it goes in and picks up more."
+      - "2026-12-18 v6 CHANGES: make it a bit lighter."

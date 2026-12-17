@@ -1,0 +1,35 @@
+# Skavo settings. Anything not set here comes from sfx/defaults.yaml.
+# The reasons behind these numbers are in STYLE.md.
+#
+# DRAFT: loudness, length and pitch numbers are first guesses. They get
+# fixed after the first milestone sounds are approved (docs/roadmap.md, step 4).
+
+name: skavo
+description: Cozy pixel-art digging game about history (Godot). WAVs are copied to the game repo by hand.
+
+# Finished WAVs, relative to this folder. Copy them to the Godot repo from here.
+output_dir: out
+
+# Loudness order: feedback > player > world > ui.
+# pitch_range is for pitched sounds only; outside it, QA warns.
+categories:
+  ui:
+    description: Menus, buttons, hover, inventory. Quiet, short, rounded.
+    loudness: -22
+    max_duration: 0.15
+    pitch_range: [400, 2000]
+  player:
+    description: What the shovel does - dig, scrape, tap. Heard constantly, so short, dark and pleasant.
+    loudness: -18
+    max_duration: 0.5
+    pitch_range: [50, 1000]
+  world:
+    description: What the ground does - crumbling, dirt settling, uncovering.
+    loudness: -19
+    max_duration: 1.0
+    pitch_range: [40, 1200]
+  feedback:
+    description: Finds, rewards, progress. The loudest and most musical, but gentle.
+    loudness: -16
+    max_duration: 1.2
+    pitch_range: [200, 2100]

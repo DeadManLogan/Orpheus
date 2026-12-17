@@ -1,0 +1,18 @@
+# Example sounds. NOT game sounds: they are fixtures for `sfx.py selftest` and
+# `sfx.py demo`, and reference recipes to copy from.
+sounds:
+  - id: example_click
+    category: ui
+    event: Any menu button pressed
+    description: Short, soft, slightly bright tick
+    variations: 1
+  - id: example_impact
+    category: player
+    event: Pickaxe hits rock
+    description: Low thud with a crunchy noisy top
+    variations: 3
+  - id: example_coin
+    category: feedback
+    event: Coin collected
+    description: Classic two-note rising chime
+    variations: 1

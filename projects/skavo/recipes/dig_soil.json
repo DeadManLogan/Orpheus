@@ -1,0 +1,82 @@
+{
+  "notes": "Dig family, soil. v7: lighter overall (soil mass -8 -> -11 dB). v6: even denser grains; light to deep (scratch bandpass starts higher, soil mass swells in over 110 ms). v5: as v4 but refined: no master drive (it made it crunchy/old), crackle about twice as dense. v4: two phases, no hit. IN: dense crackle swelling as the blade pushes in (slow attack = push, not hit) + faint metal ring (resonant noise) + soft brown-noise soil mass. OUT: sparser crackle thinning out = dirt lifted and crumbling off the shovel.",
+  "seed": 11,
+  "layers": [
+    {
+      "source": "crackle",
+      "density": 22000,
+      "density_end": 9000,
+      "env": {
+        "attack": 0.05,
+        "hold": 0.04,
+        "decay": 0.1,
+        "curve": 1.5
+      },
+      "filter": {
+        "type": "bandpass",
+        "cutoff": 1900,
+        "cutoff_end": 800,
+        "q": 0.7
+      }
+    },
+    {
+      "source": "noise",
+      "gain_db": -16,
+      "env": {
+        "attack": 0.05,
+        "hold": 0.04,
+        "decay": 0.08,
+        "curve": 1.5
+      },
+      "filter": {
+        "type": "bandpass",
+        "cutoff": 4200,
+        "cutoff_end": 3600,
+        "q": 12
+      }
+    },
+    {
+      "source": "noise",
+      "color": "brown",
+      "gain_db": -11,
+      "env": {
+        "attack": 0.11,
+        "hold": 0.03,
+        "decay": 0.08,
+        "curve": 1.5
+      },
+      "filter": {
+        "type": "lowpass",
+        "cutoff": 350,
+        "cutoff_end": 700
+      }
+    },
+    {
+      "source": "crackle",
+      "density": 11000,
+      "density_end": 3000,
+      "gain_db": -5,
+      "delay": 0.19,
+      "env": {
+        "attack": 0.04,
+        "decay": 0.22,
+        "curve": 1.5
+      },
+      "filter": {
+        "type": "lowpass",
+        "cutoff": 1800,
+        "cutoff_end": 800
+      }
+    }
+  ],
+  "variation": {
+    "pitch": 1.0,
+    "time": 0.1
+  },
+  "master": {
+    "filter": {
+      "type": "lowpass",
+      "cutoff": 4500
+    }
+  }
+}

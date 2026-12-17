@@ -1,0 +1,17 @@
+{
+  "notes": "Click = very short pitched blip + tiny high noise tick for the edge.",
+  "seed": 1,
+  "layers": [
+    {
+      "source": "triangle",
+      "freq": 1800, "freq_end": 1100,
+      "env": { "attack": 0.001, "decay": 0.035, "curve": 3 }
+    },
+    {
+      "source": "noise",
+      "gain_db": -10,
+      "env": { "attack": 0.0005, "decay": 0.008, "curve": 2 },
+      "filter": { "type": "highpass", "cutoff": 4000 }
+    }
+  ]
+}

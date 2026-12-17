@@ -1,0 +1,13 @@
+{
+  "notes": "Coin = square with a pitch step up a fourth after a short first note. Narrow duty = thinner, brighter.",
+  "seed": 1,
+  "layers": [
+    {
+      "source": "square",
+      "freq": 988, "duty": 0.25,
+      "steps": [ { "at": 0.07, "semitones": 5 } ],
+      "env": { "attack": 0.001, "hold": 0.07, "decay": 0.3, "curve": 2 },
+      "filter": { "type": "lowpass", "cutoff": 7000 }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# The examples are a tiny project of their own: fixtures for
+# `sfx.py selftest` and `sfx.py demo`, and reference recipes to copy from.
+# They use the default categories from sfx/defaults.yaml.
+name: examples
+description: Example sounds (not part of any game).

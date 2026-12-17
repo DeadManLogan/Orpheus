@@ -1,0 +1,43 @@
+# Defaults for every project. A project's own project.yaml overrides any
+# top-level key here (and `categories` is replaced as a whole, not merged).
+# Change engine-wide defaults here; change one game's rules in its project.yaml.
+
+# Output format
+sample_rate: 44100
+bit_depth: 16            # 16 or 24
+channels: 1              # mono only for now
+
+# Where finished WAVs go, relative to the project folder
+output_dir: out
+
+# Processing (applied to every render, in this order)
+silence_threshold_db: -60     # edges quieter than this (relative to the sound's own peak) are trimmed
+fade_in_ms: 0.5               # tiny ramp so the first sample never clicks
+fade_out_ms: 5                # ramp at the end so the tail never clicks
+peak_ceiling_dbfs: -1.0       # nothing may peak above this
+
+# Loudness targets are "active loudness" (LUFS-like, works for very short
+# sounds; see docs/qa.md). Tolerance applies to every category.
+loudness_tolerance: 1.5
+
+# Generic categories, used by projects that don't define their own.
+#   loudness      target active loudness
+#   max_duration  seconds (QA FAIL above this)
+#   pitch_range   optional [low, high] Hz for pitched sounds (QA WARN outside)
+categories:
+  ui:
+    description: Menus, buttons, cursor. Quiet, short, high.
+    loudness: -22
+    max_duration: 0.15
+  player:
+    description: Things the player does.
+    loudness: -18
+    max_duration: 0.6
+  world:
+    description: Things the world does.
+    loudness: -19
+    max_duration: 1.0
+  feedback:
+    description: Rewards, errors, level-up. Loudest; must cut through.
+    loudness: -16
+    max_duration: 1.2

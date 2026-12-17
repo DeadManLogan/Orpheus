@@ -1,0 +1,23 @@
+# Every sound the game needs. One entry per sound.
+# How to add one: see README.md ("Request a new sound") and docs/workflow.md.
+#
+# Fields:
+#   id           lowercase_with_underscores; also the WAV file name and recipe name
+#   category     one of the categories in project.yaml (or sfx/defaults.yaml)
+#   event        when the game plays it, in plain words
+#   description  what it should sound like, in plain words
+#   variations   how many files to render (1 for most; 3-5 for sounds that repeat a lot)
+#   status       requested -> draft -> approved   (or rejected -> draft again)
+#   notes        review history, newest last. Never delete old notes.
+#   max_duration optional override of the category's max length, in seconds
+#
+# Example:
+#   - id: ui_click
+#     category: ui
+#     event: Any menu button pressed
+#     description: Short, soft tick. Not harsh.
+#     variations: 1
+#     status: requested
+#     notes: []
+
+sounds: []

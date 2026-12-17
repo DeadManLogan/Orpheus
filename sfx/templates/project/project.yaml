@@ -1,0 +1,17 @@
+# Settings for this project. Anything not set here comes from
+# sfx/defaults.yaml. Setting `categories` here replaces the default
+# categories completely.
+
+name: __NAME__
+description: One line about the game.
+
+# Where finished WAVs go, relative to this folder.
+output_dir: out
+
+# Uncomment and edit to give this game its own categories.
+# categories:
+#   ui:
+#     description: Menus, buttons, cursor.
+#     loudness: -22
+#     max_duration: 0.15
+#     pitch_range: [600, 3000]
